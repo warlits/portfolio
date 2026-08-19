@@ -1,0 +1,17 @@
+/* COLORS */
+:root {
+    --color-light-bg: #F7F8FB;
+    --color-accent: #2457FF;
+    --color-off-white: #F4F1E8;
+    --secondary-blue: #1638B8;
+    --color-light-muted: #A7A7A2;
+    --color-dark-muted: #3F4657;
+    --color-text: #1C1F26;
+    
+    /* TYPOGRAPHY */
+    --font-heading: "Geist", sans-serif;
+    --font-body: "Geist", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --font-comments: "IBM Plex Sans", sans-serif;
+    --font-occassional: "Sora", sans-serif;
+}
