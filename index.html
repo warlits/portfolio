@@ -25,37 +25,78 @@
 </head>
 
 <body>
+    <div class="overlay"></div>
     <header>
         <nav>
             <div class="brand">
                 <h1 class="brand-name">
                     WARLITS
                 </h1>
+                <!-- TODO: PUT A CHECKBOX HERE -->
                 <div class="switch">
                     <span class="opt active" data-mode="design" id="design">DESIGN</span>
                     <span class="opt" data-mode="code" id="code">CODE</span>
                     <div class="knob" id="knob"></div>
                 </div>
             </div>
-            <div class="menu">
-                MENU
-                <svg width="14" height="7" viewBox="0 0 14 7" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 6H14" stroke="#3F4657" stroke-width="2" />
-                    <line y1="1" x2="14" y2="1" stroke="#3F4657" stroke-width="2" />
-                </svg>
+            <div class="menu no-select">
+                <input type="checkbox" hidden id="menu-toggle">
+                <label for="menu-toggle" class="menu">
+                    <div class="menu-toggle">
+                        <span class="open-menu">MENU</span>
+                        <span class="close-menu">CLOSE</span>
+                    </div>
+                    <svg class="burger" width="14" height="7" viewBox="0 0 15 8" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 6H14" stroke="currentColor" stroke-width="2" />
+                        <line y1="1" x2="14" y2="1" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </label>
             </div>
-            <div class="nav-cta">
-                <span>
+            <div class="nav-cta no-select">
+                <span class="cta-label">
                     LET'S WORK TOGETHER!
                 </span>
                 <svg viewBox="0 0 29 29" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="29" height="29" fill="currentColor" />
-                    <line x1="14.4629" y1="9.66675" x2="14.4629" y2="19.3334" stroke="#F4F1E8" />
-                    <line x1="19.333" y1="14.4629" x2="9.66634" y2="14.4629" stroke="#F4F1E8" />
+                    <line x1="14.4629" y1="9.66675" x2="14.4629" y2="19.3334" stroke="currentColor" />
+                    <line x1="19.333" y1="14.4629" x2="9.66634" y2="14.4629" stroke="currentColor" />
                 </svg>
+            </div>
+
+        </nav>
+        <div class="expand-menu">
+            <div class="menu-list">
+                <ul>
+                    <li class="item active">
+                        <div class="block"></div>
+                        <a href="#">Home</a>
+                    </li>
+                    <li class="item">
+                        <div class="block"></div>
+                        <a href="#">About</a>
+                    </li>
+                    <li class="item">
+                        <div class="block"></div>
+                        <a href="#">Skills</a>
+                    </li>
+                    <li class="item">
+                        <div class="block"></div>
+                        <a href="#">Projects</a>
+                    </li>
+                    <li class="item">
+                        <div class="block"></div>
+                        <a href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="contacts">
 
             </div>
-        </nav>
+            <div class="misc">
+
+            </div>
+        </div>
     </header>
 
     <main>
@@ -67,6 +108,8 @@
     <footer>
 
     </footer>
+
+    <script src="js/menu.js"></script>
 </body>
 
 </html>
