@@ -1,0 +1,72 @@
+.hero {
+    width: 100%;
+    height: 100svw;
+    padding-inline: 50px;
+}
+.hero-stack {
+    position: relative;
+    height: 100vh;
+}
+.design-hero, .code-hero{
+    position: absolute;
+    inset: 0;
+}
+
+.code-hero {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.design-hero .gridlines{
+    padding-block: 30px;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+    height: 80svh;
+    pointer-events: none;
+    opacity: 1;
+    transition: 
+        opacity 0.4s ease
+    ;
+    align-items: flex-start;
+}
+
+.gridlines span{
+    border-left: 1px dashed var(--color-light-muted);
+    height: 80svh;
+    opacity: .5;
+}
+
+.design-hero{
+    height: 90svh;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+}
+
+.headline {
+    border: 1px red solid;
+    padding-inline: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.headline fieldset{
+    border: 1px var(--color-accent) dashed;
+    padding-block: 10px
+}
+
+.headline fieldset h1{
+    font-size: 5rem;
+}
+
+.headline legend {
+    margin-left: 30px;
+    background-color: var(--color-accent);
+    border-radius: 5px;
+    padding-inline: 10px;
+    color: var(--color-off-white);
+    text-decoration: underline;
+}
