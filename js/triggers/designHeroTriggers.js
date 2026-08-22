@@ -85,7 +85,14 @@ cards.forEach((card) => {
     card.addEventListener('pointerdown', () => {
         customCursor.style.display = "block";
         onHoverCursor.style.display = "none";
+        document.body.classList.add('held');
     });
+    
+    card.addEventListener('pointerup', () => {
+        customCursor.style.display = "none";
+        onHoverCursor.style.display = "block";
+        document.body.classList.remove('held');
+    })
 
     card.addEventListener('pointermove', (mouseEvent) => {
         onHoverCursor.style.left = mouseEvent.clientX + 12 + "px";

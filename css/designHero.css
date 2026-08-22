@@ -214,7 +214,7 @@ fieldset svg {
     z-index: 9999;
 }
 
-.cursor .on-hover{
+.cursor .on-hover {
     font-family: var(--font-mono);
     font-weight: 600;
     font-size: .9rem;
@@ -227,6 +227,13 @@ fieldset svg {
     border: 2px var(--color-off-white) solid;
     border-radius: 5px;
     padding: 3px 5px;
+}
+
+.held .card fieldset {
+    background-color: var(--color-light-bg);
+    /* box-shadow: 5px 5px var(--color-accent); */
+    /* filter: drop-shadow(5px 5px 10px var(--color-accent)); */
+
 }
 
 /* end custom cursor */
