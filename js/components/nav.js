@@ -1,6 +1,9 @@
 export function Nav() {
     return `
         <nav>
+            <!-- ==================================================================
+                 BRAND (logo name + code/design switch)
+                 ================================================================== -->
             <div class="brand">
                 <h1 class="brand-name">
                     WARLITS
@@ -13,6 +16,10 @@ export function Nav() {
                     <div class="knob" id="knob"></div>
                 </label>
             </div>
+
+            <!-- ==================================================================
+                 MENU TOGGLE (burger icon + open/close label)
+                 ================================================================== -->
             <div class="menu no-select">
                 <input type="checkbox" hidden id="menu-toggle">
                 <label for="menu-toggle" class="menu">
@@ -27,6 +34,10 @@ export function Nav() {
                     </svg>
                 </label>
             </div>
+
+            <!-- ==================================================================
+                 NAV CTA (contact/work-together button)
+                 ================================================================== -->
             <div class="nav-cta no-select">
                 <span class="cta-label">
                     LET'S WORK TOGETHER!
@@ -39,7 +50,13 @@ export function Nav() {
             </div>
 
         </nav>
+
+        <!-- ======================================================================
+             EXPAND MENU (full-screen dropdown panel, 3 columns)
+             ====================================================================== -->
         <div class="expand-menu">
+
+            <!-- --- column 1: menu list links --- -->
             <div class="menu-list">
                 <ul>
                     <li class="item active">
@@ -64,6 +81,8 @@ export function Nav() {
                     </li>
                 </ul>
             </div>
+
+            <!-- --- column 2: contact info --- -->
             <div class="contacts">
                 <div class="contact">
                     <div class="email">
@@ -81,6 +100,8 @@ export function Nav() {
                     <p>ACCEPTING PROJECTS.</p>
                 </div>
             </div>
+
+            <!-- --- column 3: misc decorative column --- -->
             <div class="misc">
                 <div class="wrapper">
                     <div class="block">

@@ -1,17 +1,29 @@
-/* edits */
+/* ==========================================================================
+   HEADER / MAIN — STACKING CONTEXT
+   ========================================================================== */
+
 header {
     position: relative;
+    z-index: 100;
     --nav-gap: 30px;
 }
 
-/* edits */
+main {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ==========================================================================
+   OVERLAY (dims page content behind the open menu)
+   ========================================================================== */
 
 .overlay {
     touch-action: none;
     display: block;
     position: fixed;
     inset: 0;
-    /* z-index: 1; */
+    z-index: 50;
 
     background-color: rgba(0, 0, 0, 0.25);
     opacity: 0;
@@ -26,6 +38,10 @@ header {
 }
 
 
+/* ==========================================================================
+   NAV BAR — BASE LAYOUT
+   ========================================================================== */
+
 nav {
     display: flex;
     flex-direction: row;
@@ -39,6 +55,11 @@ nav {
     transform: translateY(5px);
     overflow: visible;
 }
+
+
+/* ==========================================================================
+   BRAND (logo name + code/design switch)
+   ========================================================================== */
 
 .brand {
     display: flex;
@@ -56,19 +77,22 @@ nav {
     cursor: pointer;
 }
 
+/* --- code/design toggle switch --- */
+
 .switch {
-    font-family: var(--font-occassional);
+    font-family: var(--font-body);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 10px;
     /* padding: 0px 10px; */
     width: 86px;
     font-size: .6rem;
+    font-weight: 600;
     border: 1px var(--color-dark-muted) solid;
     border-radius: 9999px;
     position: relative;
-    margin-block: 7px;
+    margin-block: 6px;
     isolation: isolate;
     cursor: pointer;
 }
@@ -93,17 +117,20 @@ nav {
     position: absolute;
     background-color: var(--color-dark-muted);
     height: 80%;
-    width: 55%;
+    width: 56%;
     border-radius: 9999px;
     left: 3px;
 
     transition:
         left 0.3s ease,
-        width 0.35s ease;
+        width 0.3s ease;
     ;
 }
 
 
+/* ==========================================================================
+   MENU TOGGLE (burger icon)
+   ========================================================================== */
 
 .menu-toggle {
     display: flex;
@@ -152,6 +179,11 @@ nav {
     visibility: hidden;
 }
 
+
+/* ==========================================================================
+   NAV RIGHT SIDE — MENU LABEL + CTA BUTTON
+   ========================================================================== */
+
 .menu,
 .nav-cta {
     display: flex;
@@ -183,7 +215,12 @@ nav {
     color: var(--color-off-white);
 }
 
+
+/* ==========================================================================
+   EXPAND MENU (the full-screen dropdown panel)
+   ========================================================================== */
 /* expand menu */
+
 .expand-menu {
     position: absolute;
     background-color: var(--color-dark-muted);
@@ -205,6 +242,8 @@ nav {
     grid-template-columns: 1fr 1fr 1fr;
     color: var(--color-off-white);
     gap: 10px;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .menu-list,
@@ -215,13 +254,14 @@ nav {
     transition-delay: 280ms;
 }
 
+/* --- column 1: menu list links --- */
+
 .menu-list {
     display: flex;
     font-size: 3.3rem;
     padding-left: var(--nav-gap);
     padding-block: 65px;
 }
-
 
 .menu-list .active {
     color: var(--color-accent);
@@ -256,7 +296,6 @@ nav {
     ;
 }
 
-
 .item .block {
     width: 20px;
     height: 20px;
@@ -269,6 +308,7 @@ nav {
     font-weight: 550;
 }
 
+/* --- column 2: contact info --- */
 
 .contacts {
     display: flex;
@@ -313,6 +353,8 @@ nav {
     width: 10px;
 }
 
+/* --- column 3: misc decorative column --- */
+
 .misc {
     display: flex;
     flex-direction: row;
@@ -337,9 +379,9 @@ nav {
 /* expand menu */
 
 
-
-
-/* changed states: switch toggled */
+/* ==========================================================================
+   STATE: .toggled — code/design switch flipped
+   ========================================================================== */
 
 .toggled .brand .switch .knob {
     position: absolute;
@@ -350,22 +392,30 @@ nav {
 .toggled .brand .switch #design {
     color: var(--color-light-muted);
     font-size: .5rem;
+    transition:
+        font-size 0.3s ease
+    ;
 }
 
 .toggled .brand .switch #code {
     color: var(--color-off-white);
     font-size: .6rem;
+    transition:
+        font-size 0.3s ease
+    ;
 
 }
 
-/* changed states: switch toggled */
 
+/* ==========================================================================
+   STATE: .menu-open — dropdown menu expanded
+   ========================================================================== */
 
-/* changed states: menu opened */
 .menu-open .expand-menu {
     height: 60vh;
     opacity: 1;
-    z-index: 9999;
+    pointer-events: auto;
+    /* z-index: 9999; */
 }
 
 .menu-open .menu-list,
@@ -377,7 +427,6 @@ nav {
 .menu-open nav {
     background-color: var(--color-dark-muted);
     margin-inline: var(--nav-gap);
-    /* edits */
 }
 
 .menu-open .menu-toggle {
@@ -429,10 +478,6 @@ nav {
 
 .menu-open .nav-cta svg line {
     color: var(--color-dark-muted);
-}
-
-.menu-open nav {
-    z-index: 99999 !important;
 }
 
 .menu-open .toggle-guide {

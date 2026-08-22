@@ -4,17 +4,28 @@ let grabPointX = 0;
 let grabPointY = 0;
 let dragged = null;
 
+
+
 cards.forEach((card) => {
+    const wrapper = card.closest('.drag-wrapper');
+
     card.addEventListener('pointerdown', (mouseEvent) => {
         card.classList.remove("snapback");
-        dragged = card;
+        dragged = wrapper;
 
         const cardBox = card.getBoundingClientRect();
-
         grabPointX = mouseEvent.clientX - cardBox.left;
         grabPointY = mouseEvent.clientY - cardBox.top;
 
         card.setPointerCapture(mouseEvent.pointerId);
+
+    });
+
+    card.addEventListener('pointerenter', () => {
+        if (!dragged) card.classList.add("hovered");
+    });
+    card.addEventListener('pointerleave', () => {
+        card.classList.remove("hovered");
     });
 });
 
@@ -43,10 +54,12 @@ window.addEventListener('pointerup', () => {
 
 
 const customCursor = document.querySelector('#custom-cursor');
+const onHoverCursor = document.querySelector('.on-hover');
 
 cards.forEach((card) => {
     card.addEventListener('pointerenter', () => {
-        customCursor.style.display = "block";
+        customCursor.style.display = "none";
+
     })
 
     card.addEventListener('pointerleave', () => {
@@ -57,4 +70,25 @@ cards.forEach((card) => {
         customCursor.style.left = mouseEvent.clientX + 12 + "px";
         customCursor.style.top = mouseEvent.clientY + 12 + "px";
     })
+})
+
+cards.forEach((card) => {
+    card.addEventListener('pointerenter', () => {
+        onHoverCursor.style.display = "block";
+    });
+
+    card.addEventListener('pointerleave', () => {
+        customCursor.style.display = "none";
+        onHoverCursor.style.display = "none";
+    });
+
+    card.addEventListener('pointerdown', () => {
+        customCursor.style.display = "block";
+        onHoverCursor.style.display = "none";
+    });
+
+    card.addEventListener('pointermove', (mouseEvent) => {
+        onHoverCursor.style.left = mouseEvent.clientX + 12 + "px";
+        onHoverCursor.style.top = mouseEvent.clientY + 12 + "px";
+    });
 })

@@ -1,3 +1,8 @@
+/* ==========================================================================
+   HERO — SECTION LAYOUT
+   Top-level hero container + the stacked design/code view wrapper
+   ========================================================================== */
+
 .hero {
     width: 100%;
     height: 100svh;
@@ -21,6 +26,17 @@
     transition: opacity 0.4s ease;
 }
 
+.design-hero {
+    height: 90svh;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+}
+
+
+/* ==========================================================================
+   HERO — GRIDLINES (background grid overlay, design view only)
+   ========================================================================== */
+
 .design-hero .gridlines {
     padding-block: 30px;
     position: absolute;
@@ -31,8 +47,7 @@
     height: 80svh;
     pointer-events: none;
     opacity: 1;
-    transition:
-        opacity 0.4s ease;
+    transition: opacity 0.4s ease;
     align-items: flex-start;
 }
 
@@ -45,19 +60,10 @@
     transition-delay: 100ms;
 }
 
-.menu-open .gridlines span{
-    opacity: 0;
-}
 
-.design-hero {
-    height: 90svh;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-}
-
-.menu-open .headline:not(:last-child){
-    opacity: 0;
-}
+/* ==========================================================================
+   HERO — HEADLINE BLOCK (left column: fieldset card, heading, copy, CTA)
+   ========================================================================== */
 
 .headline {
     padding-inline: 30px;
@@ -71,13 +77,12 @@
     transition-delay: 100ms;
 }
 
-
-.headline .header {
-    transition:
-        transform 0.2s ease
-        ;
+.headline .card {
+    transition: transform 0.2s ease;
     cursor: none;
 }
+
+/* --- toggle-guide tooltip (the "drag me" style hint near the card) --- */
 
 .headline .toggle-guide {
     position: absolute;
@@ -86,8 +91,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    transition:
-        opacity 0.125s ease;
+    transition: opacity 0.125s ease;
 }
 
 .headline .toggle-guide i {
@@ -97,12 +101,18 @@
     font-weight: 500;
 }
 
+/* --- fieldset "sticky note" card frame around the h1 --- */
+
 .headline fieldset {
     border: 2px var(--color-hero-frame) dashed;
     padding-block: 10px;
     position: relative;
     /* TODO: COULD BE BETTER IF DROP SHADOW IS ONLY TRIGGERED ON MOUSEDOWN */
     /* filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.4)); */
+}
+
+.headline .header.hovered {
+    transform: scale(1.02) rotate(-.5deg);
 }
 
 fieldset .h1-sticker {
@@ -146,6 +156,8 @@ fieldset svg {
     width: 90%;
 }
 
+/* --- hero CTA button --- */
+
 .hero-cta {
     display: flex;
     justify-content: flex-start;
@@ -167,11 +179,13 @@ fieldset svg {
     fill: var(--color-accent);
 }
 
-.headline .header:hover {
-    transform: scale(1.02) rotate(-.3deg);
-}
 
-.snapback{
+/* ==========================================================================
+   HERO — CARD DRAG/SELECT STATES
+   Snapback animation + selected/drop-shadow highlight for draggable cards
+   ========================================================================== */
+
+.snapback {
     transition: transform 0.1s ease;
 }
 
@@ -180,7 +194,14 @@ fieldset svg {
 }
 
 
+/* ==========================================================================
+   CUSTOM CURSOR
+   ========================================================================== */
 /* start custom cursor */
+
+.cursor {
+    position: absolute;
+}
 
 #custom-cursor {
     position: fixed;
@@ -193,13 +214,31 @@ fieldset svg {
     z-index: 9999;
 }
 
+.cursor .on-hover{
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: .9rem;
+    background-color: var(--color-accent);
+    text-align: center;
+    display: none;
+    position: fixed;
+    pointer-events: none;
+    color: var(--color-off-white);
+    border: 2px var(--color-off-white) solid;
+    border-radius: 5px;
+    padding: 3px 5px;
+}
+
 /* end custom cursor */
 
 
-
+/* ==========================================================================
+   SANDBOX (right column of design-hero — code/interactive playground area)
+   ========================================================================== */
 /* start sandbox */
 
 .design-hero .sandbox {
     position: relative;
 }
+
 /* end sandbox */
