@@ -13,7 +13,7 @@ header {
     inset: 0;
     /* z-index: 1; */
 
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: rgba(0, 0, 0, 0.25);
     opacity: 0;
     visibility: hidden;
 
@@ -196,8 +196,7 @@ nav {
     padding-inline: 30px;
 
     transition:
-        height 0.3s ease,
-        opacity 0.3s ease;
+        opacity 0.3s ease, height 0.3s ease
     ;
     transition-delay: 100ms;
     margin-top: 10px;
@@ -206,7 +205,6 @@ nav {
     grid-template-columns: 1fr 1fr 1fr;
     color: var(--color-off-white);
     gap: 10px;
-    z-index: 9999;
 }
 
 .menu-list,
@@ -367,6 +365,7 @@ nav {
 .menu-open .expand-menu {
     height: 60vh;
     opacity: 1;
+    z-index: 9999;
 }
 
 .menu-open .menu-list,
@@ -430,4 +429,12 @@ nav {
 
 .menu-open .nav-cta svg line {
     color: var(--color-dark-muted);
+}
+
+.menu-open nav {
+    z-index: 99999 !important;
+}
+
+.menu-open .toggle-guide {
+    opacity: 0;
 }

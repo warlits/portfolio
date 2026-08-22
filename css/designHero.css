@@ -1,23 +1,27 @@
 .hero {
     width: 100%;
-    height: 100svw;
+    height: 100svh;
     padding-inline: 50px;
 }
+
 .hero-stack {
     position: relative;
     height: 100vh;
 }
-.design-hero, .code-hero{
+
+.design-hero,
+.code-hero {
     position: absolute;
     inset: 0;
 }
 
 .code-hero {
     opacity: 0;
+    display: none;
     transition: opacity 0.4s ease;
 }
 
-.design-hero .gridlines{
+.design-hero .gridlines {
     padding-block: 30px;
     position: absolute;
     inset: 0;
@@ -27,46 +31,175 @@
     height: 80svh;
     pointer-events: none;
     opacity: 1;
-    transition: 
-        opacity 0.4s ease
-    ;
+    transition:
+        opacity 0.4s ease;
     align-items: flex-start;
 }
 
-.gridlines span{
+.gridlines span {
     border-left: 1px dashed var(--color-light-muted);
     height: 80svh;
     opacity: .5;
+
+    transition: opacity 0.5s;
+    transition-delay: 100ms;
 }
 
-.design-hero{
+.menu-open .gridlines span{
+    opacity: 0;
+}
+
+.design-hero {
     height: 90svh;
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
+}
+
+.menu-open .headline:not(:last-child){
+    opacity: 0;
 }
 
 .headline {
-    border: 1px red solid;
     padding-inline: 30px;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+
+    transition: opacity 0.5s ease;
+    transition-delay: 100ms;
 }
 
-.headline fieldset{
-    border: 1px var(--color-accent) dashed;
-    padding-block: 10px
+
+.headline .header {
+    transition:
+        transform 0.2s ease
+        ;
+    cursor: none;
 }
 
-.headline fieldset h1{
+.headline .toggle-guide {
+    position: absolute;
+    top: -30px;
+    left: 200px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition:
+        opacity 0.125s ease;
+}
+
+.headline .toggle-guide i {
+    transform: translatey(5px);
+    color: var(--color-accent);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.headline fieldset {
+    border: 2px var(--color-hero-frame) dashed;
+    padding-block: 10px;
+    position: relative;
+    /* TODO: COULD BE BETTER IF DROP SHADOW IS ONLY TRIGGERED ON MOUSEDOWN */
+    /* filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.4)); */
+}
+
+fieldset .h1-sticker {
+    position: absolute;
+    font-family: var(--font-mono);
+    background-color: var(--color-hero-frame);
+    color: var(--color-off-white);
+    padding-inline: 5px;
+    bottom: -25px;
+    right: 25px;
+}
+
+fieldset svg {
+    position: absolute;
+    right: -90px;
+    bottom: -50px;
+}
+
+.headline fieldset h1 {
     font-size: 5rem;
+    line-height: .98;
+}
+
+.headline fieldset h1,
+.headline p {
+    color: var(--color-text);
+    font-family: var(--font-occassional);
 }
 
 .headline legend {
     margin-left: 30px;
-    background-color: var(--color-accent);
+    background-color: var(--color-hero-frame);
     border-radius: 5px;
     padding-inline: 10px;
     color: var(--color-off-white);
     text-decoration: underline;
 }
+
+.headline p {
+    font-size: 1.2rem;
+    width: 90%;
+}
+
+.hero-cta {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 7px;
+}
+
+.hero-cta .outputs-cta {
+    background-color: var(--color-accent);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-inline: 30px;
+    font-family: var(--font-mono);
+    color: var(--color-off-white);
+}
+
+.hero-cta svg rect {
+    fill: var(--color-accent);
+}
+
+.headline .header:hover {
+    transform: scale(1.02) rotate(-.3deg);
+}
+
+.snapback{
+    transition: transform 0.1s ease;
+}
+
+.selected {
+    filter: drop-shadow(5px 5px);
+}
+
+
+/* start custom cursor */
+
+#custom-cursor {
+    position: fixed;
+    pointer-events: none;
+    display: none;
+    color: var(--color-off-white);
+    transition: 0.1s;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 9999;
+}
+
+/* end custom cursor */
+
+
+
+/* start sandbox */
+
+.design-hero .sandbox {
+    position: relative;
+}
+/* end sandbox */
