@@ -87,7 +87,7 @@ cards.forEach((card) => {
         onHoverCursor.style.display = "none";
         document.body.classList.add('held');
     });
-    
+
     card.addEventListener('pointerup', () => {
         customCursor.style.display = "none";
         onHoverCursor.style.display = "block";
@@ -95,6 +95,19 @@ cards.forEach((card) => {
     })
 
     card.addEventListener('pointermove', (mouseEvent) => {
+        onHoverCursor.style.left = mouseEvent.clientX + 12 + "px";
+        onHoverCursor.style.top = mouseEvent.clientY + 12 + "px";
+    });
+})
+
+
+const designHero = document.querySelector('.design');
+
+designHero.forEach((design) => {
+    design.addEventListener('mouseenter', () => {
+        onHoverCursor.style.display = "block";
+    })
+    design.addEventListener('mousemove', (mouseEvent) => {
         onHoverCursor.style.left = mouseEvent.clientX + 12 + "px";
         onHoverCursor.style.top = mouseEvent.clientY + 12 + "px";
     });

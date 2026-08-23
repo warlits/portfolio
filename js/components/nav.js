@@ -19,7 +19,7 @@ export function Nav() {
                         <div class="toggle-guide">
                             <svg
                                 class="comment-pin"
-                            width="38" height="35" viewBox="0 0 38 35" fill="none"
+                            width="43" height="40" viewBox="0 0 38 35" fill="none"
                                 xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
                                 <g 
                                 filter="url(#filter0_d_649_73)">

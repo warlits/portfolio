@@ -105,7 +105,7 @@
 }
 
 .headline .header.hovered {
-    transform: scale(1.02) rotate(-.5deg);
+    transform: scale(1.02);
 }
 
 fieldset .h1-sticker {
@@ -210,24 +210,13 @@ fieldset svg {
 }
 
 .cursor .on-hover {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    font-size: .9rem;
-    background-color: var(--color-accent);
-    text-align: center;
     display: none;
     position: fixed;
     pointer-events: none;
-    color: var(--color-off-white);
-    border: 2px var(--color-off-white) solid;
-    border-radius: 5px;
-    padding: 3px 5px;
 }
 
 .held .card fieldset {
     background-color: var(--color-light-bg);
-    /* box-shadow: 5px 5px var(--color-accent); */
-    /* filter: drop-shadow(5px 5px 10px var(--color-accent)); */
 
 }
 

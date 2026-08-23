@@ -137,17 +137,29 @@ nav {
 .toggle-guide .comment-pin {
     position: relative;
     overflow: visible;
+    transform: translateY(5px) translateX(5px);
 }
 
 .toggle-guide .guide-content {
     position: absolute;
-    inset: 0;
-    top: 5px;
+    top: 10px;
     left: 11px;
-    /* border: 1px red solid; */
+    height: 0;
+    width: 0;
+
+
     display: grid;
     grid-template-columns: 1fr 6fr;
-    gap: 7px
+    gap: 7px;
+
+    transition:
+        width .3s ease,
+        height .3s ease,
+        padding .3s ease,
+        background-color .3s ease,
+        transform .3s ease,
+        border-radius .3s ease,
+        box-shadow .3s ease;
 }
 
 .toggle-guide .guide-content .img-wrapper {
@@ -161,6 +173,8 @@ nav {
     height: 100%;
     width: 100%;
     object-fit: cover;
+    opacity: 0;
+    transition: opacity .3s ease;
 
 }
 
@@ -168,41 +182,6 @@ nav {
     fill: var(--color-accent);
 }
 
-.brand:has(.toggle-guide:hover) .comment-pin path,
-.brand:has(.switch:hover) .comment-pin path {
-    fill: var(--color-off-white);
-}
-
-
-.brand:has(.toggle-guide:hover) .guide-content,
-.brand:has(.switch:hover) .guide-content {
-    height: 50px;
-    width: 260px;
-    padding-inline: 5px;
-    background-color: var(--color-off-white);
-    transform: translateX(-5px) translateY(-2px);
-    border-radius: 10px;
-    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.25);
-}
-
-.brand:has(.toggle-guide:hover) .guide-content .img-wrapper,
-.brand:has(.switch:hover) .guide-content .img-wrapper {
-    transform: translateX(7px) translateY(10px) scale(1.5);
-}
-
-.brand:has(.toggle-guide:hover) .guide-content .img-wrapper-content,
-.brand:has(.switch:hover) .guide-content .img-wrapper-content {
-    opacity: 1;
-    pointer-events: all;
-}
-
-.brand .toggle-guide .guide-content {
-    height: 0;
-    width: 0;
-    transition:
-        height .3s ease,
-        width .3s ease;
-}
 
 .brand .toggle-guide .guide-content .img-wrapper {
     transition:
@@ -217,7 +196,8 @@ nav {
     pointer-events: none;
     opacity: 0;
     justify-content: center;
-    /* gap: 10px; */
+    transition: opacity .3s ease;
+    transition-delay: 0s;
 }
 
 .img-wrapper-content p {
@@ -229,19 +209,50 @@ nav {
     pointer-events: none;
 }
 
-.brand:has(.toggle-guide:hover) .img-wrapper-content p,
-.brand:has(.switch:hover) .img-wrapper-content p {
-    opacity: 1;
-    transition: opacity .3s ease;
-    transition-delay: 200ms;
-}
-
 .img-wrapper-content .head i {
     margin-left: 10px;
     color: var(--color-light-muted);
     font-size: .7rem;
 }
 
+/* TOGGLE GUIDE HOVER EVENTS */
+
+.brand.brand:has(.switch:hover, .toggle-guide:hover) .comment-pin path {
+    fill: var(--color-off-white);
+    /* fill: var(--color-accent); */
+}
+
+
+.brand:has(.switch:hover, .toggle-guide:hover) .guide-content {
+    height: 50px;
+    width: 260px;
+    padding-inline: 5px;
+    background-color: var(--color-off-white);
+    transform: translate(-5px, -2px);
+    border-radius: 10px;
+    box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.25);
+    transform: translateY(0px) translateX(3px);
+
+}
+
+.brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper {
+    transform: translate(7px, 10px) scale(1.5);
+}
+
+.brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper-content {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.brand.brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper img {
+    opacity: 1;
+}
+
+.brand:has(.switch:hover, .toggle-guide:hover) .img-wrapper-content p {
+    opacity: 1;
+    pointer-events: all;
+    transition-delay: 200ms;
+}
 
 
 /* ==========================================================================
