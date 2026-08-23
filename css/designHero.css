@@ -94,13 +94,6 @@
     transition: opacity 0.125s ease;
 }
 
-.headline .toggle-guide i {
-    transform: translatey(5px);
-    color: var(--color-accent);
-    text-decoration: underline;
-    font-weight: 500;
-}
-
 /* --- fieldset "sticky note" card frame around the h1 --- */
 
 .headline fieldset {
@@ -132,14 +125,15 @@ fieldset svg {
 }
 
 .headline fieldset h1 {
-    font-size: 5rem;
+    font-size: 6rem;
     line-height: .98;
+    color: var(--color-dark-muted);
 }
 
 .headline fieldset h1,
 .headline p {
     color: var(--color-text);
-    font-family: var(--font-occassional);
+    font-family: var(--font-heading);
 }
 
 .headline legend {
@@ -154,6 +148,7 @@ fieldset svg {
 .headline p {
     font-size: 1.2rem;
     width: 90%;
+    color: var(--color-dark-muted);
 }
 
 /* --- hero CTA button --- */

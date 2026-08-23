@@ -15,6 +15,58 @@ export function Nav() {
                     <span class="opt no-select" data-mode="code" id="code">CODE</span>
                     <div class="knob" id="knob"></div>
                 </label>
+                    <!-- --- "toggle to dev mode" tooltip + pointer arrow --- -->
+                        <div class="toggle-guide">
+                            <svg
+                                class="comment-pin"
+                            width="38" height="35" viewBox="0 0 38 35" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <g 
+                                filter="url(#filter0_d_649_73)">
+                                    <path
+                                        d="M11.5473 23.2474L9.13083 19.5228L3.75015 3.13574L20.8315 2.63815L27.3459 5.779L11.5473 23.2474Z"
+                                        fill="curentColor" />
+                                    <path
+                                        class="circle"
+                                        d="M8.24043 15.0534C8.24043 8.19667 13.9345 2.63819 20.9586 2.63819C27.9826 2.63819 33.6768 8.19667 33.6768 15.0534C33.6768 21.9101 27.9826 27.4686 20.9586 27.4686C13.9345 27.4686 8.24043 21.9101 8.24043 15.0534Z"
+                                        fill="curentColor" />
+                                </g>
+                                <rect x="10.4155" y="4.62718" width="20.9919" height="20.9919" rx="10.496"
+                                    fill="url(#pattern0_649_73)" 
+                                    />
+                                <defs>
+                                    <filter id="filter0_d_649_73" x="0" y="2.63817" width="37.4268" height="32.3304"
+                                        filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                                        <feFlood flood-opacity="0" result="BackgroundImageFix" />
+                                        <feColorMatrix in="SourceAlpha" type="matrix"
+                                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+                                        <feOffset dy="3.75" />
+                                        <feGaussianBlur stdDeviation="1.875" />
+                                        <feComposite in2="hardAlpha" operator="out" />
+                                        <feColorMatrix type="matrix"
+                                            values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+                                        <feBlend mode="normal" in2="BackgroundImageFix"
+                                            result="effect1_dropShadow_649_73" />
+                                        <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_649_73"
+                                            result="shape" />
+                                    </filter>
+                                    <pattern id="pattern0_649_73" patternContentUnits="objectBoundingBox" width="1"
+                                        height="1">
+                                        <use xlink:href="#image0_649_73"
+                                            transform="translate(-0.464234 -0.0411472) scale(0.00046875)" />
+                                    </pattern>
+                                </defs>
+                                <div class="guide-content">
+                                    <div class="img-wrapper">
+                                        <img src="../../assets/images/pfp.png" alt="Description of the image">
+                                    </div>
+                                    <div class="img-wrapper-content">
+                                        <p class="head">warlits <i>just now</i></p>
+                                        <p>toggle to switch to dev mode</p>
+                                    </div>
+                                </div>
+                            </svg>
+                        </div>
             </div>
 
             <!-- ==================================================================
