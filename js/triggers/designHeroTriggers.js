@@ -55,6 +55,8 @@ window.addEventListener('pointerup', () => {
 
 const customCursor = document.querySelector('#custom-cursor');
 const onHoverCursor = document.querySelector('.on-hover');
+const guideContent = document.querySelector('.guide-content');
+const headlineComment = document.querySelector('.headline-comment');
 
 cards.forEach((card) => {
     card.addEventListener('pointerenter', () => {
@@ -75,22 +77,29 @@ cards.forEach((card) => {
 cards.forEach((card) => {
     card.addEventListener('pointerenter', () => {
         onHoverCursor.style.display = "block";
+        guideContent.style.display = "grid";
+        headlineComment.style.opacity = 1;
+        document.body.classList.add('outlined');
     });
-
+    
     card.addEventListener('pointerleave', () => {
         customCursor.style.display = "none";
         onHoverCursor.style.display = "none";
     });
-
+    
     card.addEventListener('pointerdown', () => {
         customCursor.style.display = "block";
         onHoverCursor.style.display = "none";
+        guideContent.style.display = "none";
+        headlineComment.style.opacity = 0;
         document.body.classList.add('held');
     });
-
+    
     card.addEventListener('pointerup', () => {
         customCursor.style.display = "none";
         onHoverCursor.style.display = "block";
+        guideContent.style.display = "grid";
+        headlineComment.style.opacity = 1;
         document.body.classList.remove('held');
     })
 
@@ -101,14 +110,3 @@ cards.forEach((card) => {
 })
 
 
-const designHero = document.querySelector('.design');
-
-designHero.forEach((design) => {
-    design.addEventListener('mouseenter', () => {
-        onHoverCursor.style.display = "block";
-    })
-    design.addEventListener('mousemove', (mouseEvent) => {
-        onHoverCursor.style.left = mouseEvent.clientX + 12 + "px";
-        onHoverCursor.style.top = mouseEvent.clientY + 12 + "px";
-    });
-})

@@ -130,8 +130,8 @@ nav {
 
 .brand .toggle-guide {
     position: absolute;
-    right: -20px;
-    bottom: -20px;
+    right: -27px;
+    bottom: -23px;
 }
 
 .toggle-guide .comment-pin {
@@ -224,7 +224,7 @@ nav {
 
 
 .brand:has(.switch:hover, .toggle-guide:hover) .guide-content {
-    height: 50px;
+    height: 60px;
     width: 260px;
     padding-inline: 5px;
     background-color: var(--color-off-white);
@@ -232,11 +232,10 @@ nav {
     border-radius: 10px;
     box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.25);
     transform: translateY(0px) translateX(3px);
-
 }
 
 .brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper {
-    transform: translate(7px, 10px) scale(1.5);
+    transform: translate(8px, 11px) scale(1.5);
 }
 
 .brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper-content {
@@ -252,6 +251,10 @@ nav {
     opacity: 1;
     pointer-events: all;
     transition-delay: 200ms;
+}
+
+.brand:has(.switch:hover, .toggle-guide:hover) .comment-pin rect {
+    opacity: 0;
 }
 
 

@@ -96,16 +96,100 @@
 
 /* --- fieldset "sticky note" card frame around the h1 --- */
 
+.drag-wrapper {
+    position: relative;
+}
+
+.drag-wrapper .drag-guide {
+    position: absolute;
+    right: -25px;
+    top: -10px;
+    z-index: 99999;
+}
+
+.drag-guide {
+    position: relative;
+    overflow: visible;
+}
+
+.drag-guide .guide-content {
+    position: absolute;
+    top: 10px;
+    left: 11px;
+    height: 0;
+    width: 0;
+
+
+    display: grid;
+    grid-template-columns: 1fr 6fr;
+    gap: 7px;
+
+    transition:
+        width .3s ease,
+        height .3s ease,
+        padding .3s ease,
+        background-color .3s ease,
+        transform .3s ease,
+        border-radius .3s ease,
+        box-shadow .3s ease;
+}
+
+.drag-guide .guide-content .img-wrapper {
+    height: 20px;
+    width: 20px;
+}
+
+.drag-guide .guide-content .img-wrapper img {
+    border-radius: 9999px;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.drag-guide .headline-comment path {
+    fill: var(--color-accent);
+}
+
+.drag-guide .guide-content .img-wrapper {
+    transition:
+        transform .4s ease;
+}
+
+.img-wrapper-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+    opacity: 0;
+    justify-content: center;
+    transition: opacity .3s ease;
+    transition-delay: 0s;
+}
+
+.drag-guide .img-wrapper-content p {
+    /* color: var(--color-off-white); */
+    color: var(--color-dark-muted);
+    font-family: var(--font-body);
+    font-size: .8rem;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.img-wrapper-content .head i {
+    margin-left: 10px;
+    color: var(--color-light-muted);
+    font-size: .7rem;
+}
+
 .headline fieldset {
     border: 2px var(--color-hero-frame) dashed;
     padding-block: 10px;
     position: relative;
     /* TODO: COULD BE BETTER IF DROP SHADOW IS ONLY TRIGGERED ON MOUSEDOWN */
     /* filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.4)); */
-}
-
-.headline .header.hovered {
-    transform: scale(1.02);
 }
 
 fieldset .h1-sticker {
@@ -151,6 +235,69 @@ fieldset svg {
     color: var(--color-dark-muted);
 }
 
+
+/* ==========================================================================
+    HEADLINE HOVERED STATES
+   ========================================================================== */
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .header {
+    transform: scale(1.02);
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .headline-comment path {
+    fill: var(--color-off-white);
+    /* fill: var(--color-accent); */
+    /* opacity: 0; */
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .guide-content {
+    height: 60px;
+    width: 300px;
+    padding-inline: 10px;
+    background-color: var(--color-off-white);
+    transform: translate(.5px, -36.5px);
+    border-radius: 10px 10px 10px 0px;
+    box-shadow: 5px 4.5px 5px 0 rgba(0, 0, 0, 0.25);
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .guide-content .img-wrapper {
+    transform: translate(8px, 11px) scale(1.7);
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .guide-content .img-wrapper-content {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .guide-content .img-wrapper img {
+    opacity: 1;
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .img-wrapper-content p {
+    opacity: 1;
+    pointer-events: all;
+    transition-delay: 200ms;
+    text-wrap-mode: wrap;
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) g {
+    filter: none;
+}
+
+.headline:has(.drag-wrapper:hover, .drag-guide:hover) .headline-comment rect {
+    opacity: 0;
+}
+
+/* ==========================================================================
+    CLASS "OUTLINED" HOVERED STATES
+   ========================================================================== */
+   /* TODO: ONLY REVEAL OUTLINE AND H1 STICKER ON "OUTLINED" STATE */
+   /* TODO: REPLACE "MOVE ME" CURSOR WITH SOMETHING ELSE THAT MATCH */
+   /* TODO: SET A COMMENT GUIDE FOR THE CTA (OPTIONAL)*/
+   /* TODO: SET ANOTHER INTERACTION FOR CTA (OPTIONAL)*/
+   /* TODO: SET AN INTERACTION FOR THE SUBTEXT (OPTIONAL)*/
+   /* TODO: DISPLAY THE EXPANDED COMMENTS ON FIRST LOAD*/
+   /* TODO: TRANSLATE EACH CSS HOVER STATE TO EACH OF THEIR OWN JS COMMANDS (OPTIONAL)*/
+   
 /* --- hero CTA button --- */
 
 .hero-cta {
@@ -210,10 +357,20 @@ fieldset svg {
 }
 
 .cursor .on-hover {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: .9rem;
+    background-color: var(--color-accent);
+    text-align: center;
     display: none;
     position: fixed;
     pointer-events: none;
+    color: var(--color-off-white);
+    border: 2px var(--color-off-white) solid;
+    border-radius: 5px;
+    padding: 3px 5px;
 }
+
 
 .held .card fieldset {
     background-color: var(--color-light-bg);
