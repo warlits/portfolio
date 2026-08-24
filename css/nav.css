@@ -6,6 +6,8 @@ header {
     position: relative;
     z-index: 100;
     --nav-gap: 30px;
+
+    transition: transform 0.3s ease;
 }
 
 main {
@@ -67,6 +69,9 @@ nav {
     gap: 10px;
     height: 100%;
     position: relative;
+
+    transition: opacity 0.5s ease;
+    transition-delay: 100ms;
 }
 
 .brand .brand-name {
@@ -140,6 +145,11 @@ nav {
     transform: translateY(5px) translateX(5px);
 }
 
+.toggle-guide .comment-pin rect {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
 .toggle-guide .guide-content {
     position: absolute;
     top: 10px;
@@ -166,6 +176,9 @@ nav {
     /* border: 1px blue solid; */
     height: 20px;
     width: 20px;
+    transition:
+        all 0.3s ease
+    ;
 }
 
 .toggle-guide .guide-content .img-wrapper img {
@@ -180,6 +193,7 @@ nav {
 
 .toggle-guide .comment-pin path {
     fill: var(--color-accent);
+    transition: fill .3s ease;
 }
 
 
@@ -207,6 +221,7 @@ nav {
     font-size: .8rem;
     opacity: 0;
     pointer-events: none;
+    transition: opacity 0.2s ease;
 }
 
 .img-wrapper-content .head i {
@@ -216,14 +231,16 @@ nav {
 }
 
 /* TOGGLE GUIDE HOVER EVENTS */
-
-.brand.brand:has(.switch:hover, .toggle-guide:hover) .comment-pin path {
+/* fill: var(--color-accent); */
+/* .brand:has(.switch:hover, .toggle-guide:hover) .comment-pin path {
     fill: var(--color-off-white);
-    /* fill: var(--color-accent); */
+} */
+
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .comment-pin path {
+    fill: var(--color-off-white);
 }
 
-
-.brand:has(.switch:hover, .toggle-guide:hover) .guide-content {
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .guide-content {
     height: 60px;
     width: 260px;
     padding-inline: 5px;
@@ -234,26 +251,26 @@ nav {
     transform: translateY(0px) translateX(3px);
 }
 
-.brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper {
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .guide-content .img-wrapper {
     transform: translate(8px, 11px) scale(1.5);
 }
 
-.brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper-content {
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .guide-content .img-wrapper-content {
     opacity: 1;
     pointer-events: all;
 }
 
-.brand.brand:has(.switch:hover, .toggle-guide:hover) .guide-content .img-wrapper img {
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .guide-content .img-wrapper img {
     opacity: 1;
 }
 
-.brand:has(.switch:hover, .toggle-guide:hover) .img-wrapper-content p {
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .img-wrapper-content p {
     opacity: 1;
     pointer-events: all;
     transition-delay: 200ms;
 }
 
-.brand:has(.switch:hover, .toggle-guide:hover) .comment-pin rect {
+:is(.brand:has(.switch:hover, .toggle-guide:hover), .brand.is-active) .comment-pin rect {
     opacity: 0;
 }
 

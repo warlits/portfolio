@@ -137,7 +137,7 @@ export function Nav() {
                                 </p>
 
                                 <p>
-                                    toggle to switch to dev mode
+                                    this one swaps the theme, not gonna lie kinda neat
                                 </p>
                             </div>
                         </div>

@@ -27,3 +27,18 @@ export function MenuTriggers() {
 }
 
 
+/* AUTO EXPAND TOGGLE/DRAG GUIDES ON FIRST LOAD */
+
+window.addEventListener('DOMContentLoaded', () => {
+    const brand = document.querySelector('.brand');
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            brand.classList.add('is-active');
+        });
+    });
+
+    setTimeout(() => {
+        brand.classList.remove('is-active');
+    }, 2500);
+});

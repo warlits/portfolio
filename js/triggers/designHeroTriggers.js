@@ -54,7 +54,6 @@ window.addEventListener('pointerup', () => {
 
 
 const customCursor = document.querySelector('#custom-cursor');
-const onHoverCursor = document.querySelector('.on-hover');
 const guideContent = document.querySelector('.guide-content');
 const headlineComment = document.querySelector('.headline-comment');
 
@@ -76,28 +75,27 @@ cards.forEach((card) => {
 
 cards.forEach((card) => {
     card.addEventListener('pointerenter', () => {
-        onHoverCursor.style.display = "block";
+        customCursor.style.display = "block";
         guideContent.style.display = "grid";
         headlineComment.style.opacity = 1;
         document.body.classList.add('outlined');
     });
-    
+
     card.addEventListener('pointerleave', () => {
         customCursor.style.display = "none";
-        onHoverCursor.style.display = "none";
+        document.body.classList.remove('outlined');
     });
-    
+
     card.addEventListener('pointerdown', () => {
         customCursor.style.display = "block";
-        onHoverCursor.style.display = "none";
         guideContent.style.display = "none";
         headlineComment.style.opacity = 0;
         document.body.classList.add('held');
+        document.body.classList.add('outlined');
     });
-    
+
     card.addEventListener('pointerup', () => {
         customCursor.style.display = "none";
-        onHoverCursor.style.display = "block";
         guideContent.style.display = "grid";
         headlineComment.style.opacity = 1;
         document.body.classList.remove('held');
@@ -110,3 +108,18 @@ cards.forEach((card) => {
 })
 
 
+/* AUTO EXPAND TOGGLE/DRAG GUIDES ON FIRST LOAD */
+
+window.addEventListener('DOMContentLoaded', () => {
+    const headline = document.querySelector('.headline');
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            headline.classList.add('is-active');
+        });
+    });
+
+    setTimeout(() => {
+        headline.classList.remove('is-active');
+    }, 2500);
+});
