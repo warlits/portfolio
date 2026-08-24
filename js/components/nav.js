@@ -126,7 +126,7 @@ export function Nav() {
                         <div class="guide-content">
                             <div class="img-wrapper">
                                 <img
-                                    src="../../assets/images/pfp.png"
+                                    src="assets/images/pfp.png"
                                     alt="Description of the image"
                                 >
                             </div>
