@@ -137,7 +137,7 @@ export function Nav() {
                                 </p>
 
                                 <p>
-                                    this one swaps the theme, not gonna lie kinda neat
+                                    this swaps the whole screen btw, try it
                                 </p>
                             </div>
                         </div>

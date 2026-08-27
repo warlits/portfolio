@@ -191,8 +191,6 @@
     border: 2px dashed color-mix(in srgb, var(--color-hero-frame) 30%, transparent);
     padding-block: 10px;
     position: relative;
-    /* TODO: COULD BE BETTER IF DROP SHADOW IS ONLY TRIGGERED ON MOUSEDOWN */
-    /* filter: drop-shadow(4px 6px 8px rgba(0, 0, 0, 0.4)); */
 }
 
 fieldset .h1-sticker {
@@ -285,7 +283,7 @@ fieldset svg {
     opacity: 1;
     pointer-events: all;
     transition-delay: 200ms;
-    text-wrap-mode: wrap;
+    /* text-wrap-mode: wrap; */
 }
 
 :is(.headline:has(.drag-wrapper:hover, .drag-guide:hover), .headline.is-active) g {
@@ -308,12 +306,12 @@ fieldset svg {
     opacity: 1;
 }
 
-/* TODO: REPLACE "MOVE ME" CURSOR WITH SOMETHING ELSE THAT MATCH */
 /* TODO: SET A COMMENT GUIDE FOR THE CTA (OPTIONAL)*/
 /* TODO: SET ANOTHER INTERACTION FOR CTA (OPTIONAL)*/
 /* TODO: SET AN INTERACTION FOR THE SUBTEXT (OPTIONAL)*/
-/* TODO: DISPLAY THE EXPANDED COMMENTS ON FIRST LOAD*/
 /* TODO: TRANSLATE EACH CSS HOVER STATE TO EACH OF THEIR OWN JS COMMANDS (OPTIONAL)*/
+
+/* TODO: FIX THE VISUAL BUG ON THE TOGGLE/DRAG GUIDE'S TEXT TRANSITION OUT. */
 /* --- hero CTA button --- */
 
 .hero-cta {
