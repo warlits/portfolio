@@ -52,7 +52,6 @@ window.addEventListener('pointerup', () => {
 });
 
 
-
 const customCursor = document.querySelector('#custom-cursor');
 const guideContent = document.querySelector('.guide-content');
 const headlineComment = document.querySelector('.headline-comment');
@@ -109,7 +108,6 @@ cards.forEach((card) => {
 
 
 /* AUTO EXPAND TOGGLE/DRAG GUIDES ON FIRST LOAD */
-
 window.addEventListener('DOMContentLoaded', () => {
     const headline = document.querySelector('.headline');
 

@@ -4,11 +4,8 @@ import { MenuTriggers } from "../triggers/menuTriggers.js";
 
 /* HERO IMPORTS*/
 
-
 /* NAVIVATION FUNCTIONS */
 const nav = document.querySelector("#nav");
 nav.innerHTML = Nav();
 
 MenuTriggers();
-
-/* HERO FUNCTIONS */
